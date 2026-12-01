@@ -24,6 +24,7 @@ Projeto Final da Disciplina/
 ├── perfumes.html       Vitrine de perfumes + accordion de famílias olfativas
 ├── sobre.html          História, vídeo, galeria (lookbook com lightbox), equipe, áudio
 ├── contato.html        Formulário com validação, mapa e FAQ (accordion)
+├── checkout.html       Carrinho de compras e formulário de checkout demonstrativo
 ├── css/style.css       Único arquivo de estilos (mobile-first)
 ├── js/main.js          Scripts (jQuery + plugins + funções próprias)
 ├── img/                Imagens (trocar os SVG por fotos .webp otimizadas)
@@ -38,9 +39,9 @@ Projeto Final da Disciplina/
 
 | Requisito | Onde está | Status |
 |---|---|---|
-| 7 páginas de navegação | 7 páginas: Início, Masculino, Acessórios, Calçados, Perfumes, Sobre, Contato | ✅ |
+| Navegação principal e checkout | 8 páginas: Início, Masculino, Acessórios, Calçados, Perfumes, Sobre, Contato e Checkout | ✅ |
 | 1 formulário com ao menos 5 elementos | `contato.html`: nome, e-mail, telefone, CPF, CEP, assunto (select), data, radio, checkbox, textarea, aceite — 11 campos | ✅ |
-| 1 galeria de fotos | `sobre.html#lookbook` (galeria em mosaico + lightbox) e vitrines de produtos | ✅ |
+| 1 galeria de fotos | `sobre.html#lookbook` (galeria em grid + lightbox) e vitrines de produtos | ✅ |
 | Menu responsivo | Menu "hambúrguer" no celular, horizontal a partir de 52em | ✅ |
 | Técnicas de otimização | Ver seção 5 | ✅ |
 | Fontes externas | Google Fonts: *Playfair Display* (títulos) e *Inter* (textos) | ✅ |
@@ -62,13 +63,14 @@ Projeto Final da Disciplina/
 - **Múltiplos backgrounds** (`.cabecalho-pagina`: gradiente + imagem)
 - Transformações (`scale`, `rotate`, `translateY`) e transições
 - Animações com `@keyframes` (`subir`, `aparecer`, `pulsar`)
-- **Grid** (vitrine, galeria em mosaico, rodapé, formulário) e **Flexbox** (cabeçalho, categorias, cards, filtros)
+- **Grid** (vitrine, galeria, rodapé, formulário) e **Flexbox** (cabeçalho, categorias, cards, filtros)
 - **Fluid grid** (`width: 92%`, `fr`, `minmax`, `clamp()`)
 - **Media queries mobile-first** (`min-width`)
 
 **JavaScript / jQuery**
 - Eventos: `click` (menu, carrinho, accordion, galeria), `mouseover/mouseout` (selos dos produtos), `change` (filtro e ordenação), `blur/focus` (validação), `input`, `submit`, `scroll`, `keydown` (Esc fecha lightbox)
 - Funções próprias: `paraNumero()`, `marcarCampo()`, `validarCampo()`, `validarCPF()`, `lerCarrinho()/gravarCarrinho()`, `fecharLightbox()`
+- O carrinho salva os produtos escolhidos no navegador e apresenta o resumo e as opções de pagamento em `checkout.html`; pagamentos não são processados.
 - Plug-ins/efeitos: carousel, accordion, lightbox, máscaras, botão voltar ao topo
 
 ## 4. Mobile-first e breakpoints baseados no conteúdo
@@ -78,7 +80,7 @@ O CSS base é o do celular; as media queries só **acrescentam** regras com `min
 | Breakpoint | Motivo (conteúdo) | O que muda |
 |---|---|---|
 | `36em` (~576px) | Dois cards de produto cabem lado a lado sem quebrar preço e botão | Vitrine 2 colunas, galeria 3 colunas, formulário em duas colunas |
-| `52em` (~832px) | Os 7 itens do menu cabem inteiros na barra | Menu horizontal, vitrine 3 colunas, galeria em mosaico, contato com mapa ao lado |
+| `52em` (~832px) | Os 7 itens do menu cabem inteiros na barra | Menu horizontal, vitrine 3 colunas, galeria em 4 colunas, contato com mapa ao lado |
 | `72em` (~1152px) | Sobra espaço lateral nos cards de 3 colunas | Vitrine 4 colunas, mais respiro nas seções |
 
 Unidades em `em` para acompanhar o zoom/tamanho de fonte do usuário.
