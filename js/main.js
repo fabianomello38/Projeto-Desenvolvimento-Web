@@ -457,6 +457,46 @@ $(function () {
     $("html, body").animate({ scrollTop: 0 }, 500);
   });
 
+
+  /* ---------- Página de produto: galeria, cor, tamanho, sacola e frete ---------- */
+  $(".miniatura").on("click", function () {
+    $(".miniatura").removeClass("ativa");
+    $(this).addClass("ativa");
+    $("#imagem-principal").attr("src", $(this).data("imagem"));
+  });
+
+  $("input[name='cor']").on("change", function () {
+    $("#cor-selecionada").text(this.value);
+  });
+
+  $("input[name='tamanho']").on("change", function () {
+    $(".aviso-tamanho").prop("hidden", true);
+  });
+
+  $("#botao-sacola").on("click", function () {
+    if (!$("input[name='tamanho']:checked").length) {
+      $(".aviso-tamanho").prop("hidden", false);
+      return;
+    }
+    var qtd = lerCarrinho() + 1;
+    gravarCarrinho(qtd);
+    $contador.text(qtd).removeClass("pulsar");
+    void $contador[0].offsetWidth;
+    $contador.addClass("pulsar");
+    $(this).text("Adicionado à sacola ✓");
+  });
+
+  if ($.fn.mask) { $("#cep").mask("00000-000"); }
+  $("#calcular-frete").on("click", function () {
+    var cep = $("#cep").val().replace(/\D/g, "");
+    var $resultado = $(".frete__resultado");
+    if (cep.length !== 8) {
+      $resultado.css("color", "var(--cor-erro)").text("Informe um CEP válido.");
+      return;
+    }
+    $resultado.css("color", "").html("<strong>Normal:</strong> R$ 19,90 · até 7 dias úteis<br><strong>Expressa:</strong> R$ 34,90 · até 3 dias úteis");
+  });
+
   /* ---------- Vídeo do YouTube: carrega o player só no clique ---------- */
   // Aberto direto do arquivo (file://) o YouTube recusa o player (erro 153);
   // nesse caso o link segue normalmente e abre o vídeo no próprio YouTube.
