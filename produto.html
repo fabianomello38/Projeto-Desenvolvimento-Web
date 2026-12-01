@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Camisa de linho masculina: detalhes, tamanhos e preço.">
-  <title>Camisa de linho | The Closet</title>
+  <title>Camisa de linho manga longa | The Closet</title>
 
   <!-- Otimização: preconnect aos domínios externos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,52 +54,159 @@
   </header>
 
   <main id="conteudo">
-    <section class="secao" aria-labelledby="titulo-produto">
+    <section class="secao detalhe" aria-labelledby="titulo-produto">
       <div class="container">
         <nav class="breadcrumb" aria-label="Você está em">
           <ol>
             <li><a href="index.html">Início</a></li>
             <li><a href="masculino.html">Masculino</a></li>
+            <li><a href="masculino.html">Camisas</a></li>
             <li aria-current="page">Camisa de linho</li>
           </ol>
         </nav>
 
         <article class="detalhe-produto">
-          <figure class="detalhe-produto__imagem">
-            <img src="img/masc-1.svg" alt="Camisa de linho" width="600" height="750" decoding="async">
-          </figure>
+          <!-- Galeria: miniaturas + imagem principal -->
+          <div class="detalhe-produto__galeria">
+            <ul class="detalhe-produto__miniaturas" aria-label="Fotos do produto">
+              <li><button type="button" class="miniatura ativa" data-imagem="img/masc-1.svg" aria-label="Ver foto 1"><img src="img/masc-1.svg" alt="" width="600" height="750"></button></li>
+              <li><button type="button" class="miniatura" data-imagem="img/masc-4.svg" aria-label="Ver foto 2"><img src="img/masc-4.svg" alt="" width="600" height="750"></button></li>
+              <li><button type="button" class="miniatura" data-imagem="img/masc-3.svg" aria-label="Ver foto 3"><img src="img/masc-3.svg" alt="" width="600" height="750"></button></li>
+              <li><button type="button" class="miniatura" data-imagem="img/look-1.svg" aria-label="Ver foto 4"><img src="img/look-1.svg" alt="" width="800" height="800"></button></li>
+            </ul>
+            <figure class="detalhe-produto__imagem">
+              <img id="imagem-principal" src="img/masc-1.svg" alt="Camisa de linho off-white" width="600" height="750" decoding="async">
+              <span class="selo">-17%</span>
+            </figure>
+          </div>
 
+          <!-- Informações e compra -->
           <div class="detalhe-produto__info">
-            <h1 id="titulo-produto">Camisa de linho</h1>
-            <p class="produto__preco">R$ 189,90</p>
-            <p>ou 3x de R$ 63,30 sem juros</p>
+            <p class="detalhe-produto__marca">The Closet Essentials</p>
+            <h1 id="titulo-produto">Camisa de linho manga longa</h1>
+            <p class="detalhe-produto__ref">Cód. 552318407 · <span class="estrelas" aria-hidden="true">★★★★★</span> 4,7 (128 avaliações)</p>
 
-            <p>Camisa de linho com caimento regular, tecido leve e respirável, ideal para dias quentes. Combina com calça chino ou jeans para um visual casual e elegante.</p>
+            <div class="detalhe-produto__precos">
+              <p class="produto__preco"><del>R$ 229,90</del>R$ 189,90</p>
+              <p>ou <strong>6x de R$ 31,65</strong> sem juros</p>
+              <p class="detalhe-produto__pix">R$ 180,40 no Pix (5% de desconto)</p>
+            </div>
 
             <form class="detalhe-produto__opcoes" action="#" onsubmit="return false;">
-              <fieldset>
-                <legend>Tamanho</legend>
-                <label><input type="radio" name="tamanho" value="P"> P</label>
-                <label><input type="radio" name="tamanho" value="M" checked> M</label>
-                <label><input type="radio" name="tamanho" value="G"> G</label>
-                <label><input type="radio" name="tamanho" value="GG"> GG</label>
+              <fieldset class="opcoes-cor">
+                <legend>Cor: <strong id="cor-selecionada">Off-white</strong></legend>
+                <label class="cor" style="--amostra:#f1ece2"><input type="radio" name="cor" value="Off-white" checked><span class="sr-only">Off-white</span></label>
+                <label class="cor" style="--amostra:#2b3a55"><input type="radio" name="cor" value="Azul-marinho"><span class="sr-only">Azul-marinho</span></label>
+                <label class="cor" style="--amostra:#8a9a7b"><input type="radio" name="cor" value="Verde-oliva"><span class="sr-only">Verde-oliva</span></label>
               </fieldset>
-              <div>
-                <label for="quantidade">Quantidade</label>
-                <input type="number" id="quantidade" name="quantidade" value="1" min="1" max="10">
-              </div>
-              <button class="botao adicionar-carrinho" type="button">Adicionar ao carrinho</button>
+
+              <fieldset class="opcoes-tamanho">
+                <legend>Tamanho <a href="#guia-medidas" class="link-medidas">Guia de medidas</a></legend>
+                <label class="tamanho"><input type="radio" name="tamanho" value="P"><span>P</span></label>
+                <label class="tamanho"><input type="radio" name="tamanho" value="M"><span>M</span></label>
+                <label class="tamanho"><input type="radio" name="tamanho" value="G"><span>G</span></label>
+                <label class="tamanho"><input type="radio" name="tamanho" value="GG"><span>GG</span></label>
+                <label class="tamanho indisponivel"><input type="radio" name="tamanho" value="XG" disabled><span>XG</span></label>
+              </fieldset>
+              <p class="aviso-tamanho" role="alert" hidden>Selecione um tamanho para continuar.</p>
+
+              <button class="botao botao--grande" id="botao-sacola" type="button">Adicionar à sacola</button>
             </form>
 
-            <h2>Detalhes</h2>
-            <ul>
-              <li>Composição: 100% linho</li>
-              <li>Modelagem: regular</li>
-              <li>Cor: off-white</li>
-              <li>Lavar à mão ou em ciclo delicado</li>
+            <div class="frete">
+              <label for="cep">Calcular frete e prazo</label>
+              <div class="frete__campo">
+                <input type="text" id="cep" name="cep" inputmode="numeric" placeholder="00000-000" maxlength="9">
+                <button class="botao botao--contorno" type="button" id="calcular-frete">OK</button>
+              </div>
+              <p class="frete__resultado" aria-live="polite"></p>
+            </div>
+
+            <ul class="detalhe-produto__vantagens">
+              <li><span aria-hidden="true">🚚</span> Frete grátis acima de R$ 299</li>
+              <li><span aria-hidden="true">🔄</span> Primeira troca grátis em até 30 dias</li>
+              <li><span aria-hidden="true">🏬</span> Retire na loja em até 2 horas</li>
             </ul>
+
+            <div class="accordion" id="acc-produto">
+              <div class="accordion__item">
+                <h2><button class="accordion__botao" type="button" aria-expanded="false" aria-controls="acc-produto-1">Descrição</button></h2>
+                <div class="accordion__painel" id="acc-produto-1">
+                  <p>Camisa de linho com caimento regular, tecido leve e respirável, ideal para dias quentes. Gola italiana, botões em madrepérola e barra arredondada. Combina com calça chino ou jeans para um visual casual e elegante.</p>
+                </div>
+              </div>
+              <div class="accordion__item">
+                <h2><button class="accordion__botao" type="button" aria-expanded="false" aria-controls="acc-produto-2">Composição e cuidados</button></h2>
+                <div class="accordion__painel" id="acc-produto-2">
+                  <ul>
+                    <li>Composição: 100% linho</li>
+                    <li>Modelagem: regular</li>
+                    <li>Lavar à mão ou em ciclo delicado, água fria</li>
+                    <li>Não usar alvejante; passar em temperatura média</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="accordion__item" id="guia-medidas">
+                <h2><button class="accordion__botao" type="button" aria-expanded="false" aria-controls="acc-produto-3">Guia de medidas</button></h2>
+                <div class="accordion__painel" id="acc-produto-3">
+                  <table class="tabela-medidas">
+                    <caption class="sr-only">Medidas em centímetros</caption>
+                    <thead><tr><th scope="col">Tam.</th><th scope="col">Tórax</th><th scope="col">Comprimento</th><th scope="col">Manga</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">P</th><td>100</td><td>72</td><td>62</td></tr>
+                      <tr><th scope="row">M</th><td>106</td><td>74</td><td>63</td></tr>
+                      <tr><th scope="row">G</th><td>112</td><td>76</td><td>64</td></tr>
+                      <tr><th scope="row">GG</th><td>118</td><td>78</td><td>65</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="secao secao--alternada" aria-labelledby="titulo-relacionados">
+      <div class="container">
+        <h2 id="titulo-relacionados">Quem viu, também comprou</h2>
+        <div class="vitrine">
+        <article class="produto" data-categoria="roupas" data-preco="299.90">
+          <figure class="produto__imagem">
+            <img src="img/masc-2.svg" alt="Jaqueta jeans" width="600" height="750" loading="lazy" decoding="async">
+            <span class="selo">-15%</span>
+          </figure>
+          <div class="produto__info">
+            <h3><a class="produto__link" href="produto.html">Jaqueta jeans</a></h3>
+            <p class="produto__preco"><del>R$ 349,90</del>R$ 299,90</p>
+            <p>ou 3x sem juros</p>
+            <button class="botao adicionar-carrinho" type="button">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        <article class="produto" data-categoria="roupas" data-preco="199.90">
+          <figure class="produto__imagem">
+            <img src="img/masc-3.svg" alt="Calça chino" width="600" height="750" loading="lazy" decoding="async">
+          </figure>
+          <div class="produto__info">
+            <h3><a class="produto__link" href="produto.html">Calça chino</a></h3>
+            <p class="produto__preco">R$ 199,90</p>
+            <p>ou 3x sem juros</p>
+            <button class="botao adicionar-carrinho" type="button">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        <article class="produto" data-categoria="roupas" data-preco="119.90">
+          <figure class="produto__imagem">
+            <img src="img/masc-4.svg" alt="Polo piquet" width="600" height="750" loading="lazy" decoding="async">
+            <span class="selo">Novo</span>
+          </figure>
+          <div class="produto__info">
+            <h3><a class="produto__link" href="produto.html">Polo piquet</a></h3>
+            <p class="produto__preco">R$ 119,90</p>
+            <p>ou 3x sem juros</p>
+            <button class="botao adicionar-carrinho" type="button">Adicionar ao carrinho</button>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
   </main>
