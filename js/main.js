@@ -478,9 +478,31 @@ $(function () {
       $(".aviso-tamanho").prop("hidden", false);
       return;
     }
-    var qtd = lerCarrinho() + 1;
-    gravarCarrinho(qtd);
-    $contador.text(qtd).removeClass("pulsar");
+    // Usa o mesmo carrinho (lista de itens) das outras páginas e do checkout
+    var produto = {
+      nome: $("#titulo-produto").text().trim() + " (" +
+        $("input[name='tamanho']:checked").val() + ", " + $("input[name='cor']:checked").val() + ")",
+      preco: Number($(this).data("preco")),
+      imagem: $(this).data("imagem")
+    };
+    var existente = itensCarrinho.find(function (item) {
+      return item.nome === produto.nome && item.preco === produto.preco && item.imagem === produto.imagem;
+    });
+    if (existente) {
+      existente.quantidade++;
+    } else {
+      produto.quantidade = 1;
+      itensCarrinho.push(produto);
+    }
+    if (!gravarCarrinho(itensCarrinho)) {
+      window.alert("Não foi possível salvar o carrinho neste navegador.");
+      if (existente) { existente.quantidade--; } else { itensCarrinho.pop(); }
+      return;
+    }
+    atualizarContador(itensCarrinho);
+    renderizarCarrinho(itensCarrinho);
+    var $contador = $(".carrinho__contador");
+    $contador.removeClass("pulsar");
     void $contador[0].offsetWidth;
     $contador.addClass("pulsar");
     $(this).text("Adicionado à sacola ✓");
