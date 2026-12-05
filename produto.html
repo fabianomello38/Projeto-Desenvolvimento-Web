@@ -128,6 +128,10 @@
               <li><span aria-hidden="true">🏬</span> Retire na loja em até 2 horas</li>
             </ul>
 
+            <button class="botao botao--contorno botao-avaliacoes" type="button" id="abrir-avaliacoes" aria-haspopup="dialog">
+              <span class="estrelas" aria-hidden="true">★★★★★</span> Ver avaliações (128)
+            </button>
+
             <div class="accordion" id="acc-produto">
               <div class="accordion__item">
                 <h2><button class="accordion__botao" type="button" aria-expanded="false" aria-controls="acc-produto-1">Descrição</button></h2>
@@ -210,6 +214,42 @@
       </div>
     </section>
   </main>
+
+  <!-- Pop-up de avaliações -->
+  <dialog class="avaliacoes" id="modal-avaliacoes" aria-labelledby="titulo-avaliacoes">
+    <div class="avaliacoes__topo">
+      <h2 id="titulo-avaliacoes">Avaliações</h2>
+      <button class="avaliacoes__fechar" type="button" aria-label="Fechar avaliações">&times;</button>
+    </div>
+    <p class="avaliacoes__resumo"><strong>4,7</strong> <span class="estrelas" aria-hidden="true">★★★★★</span> de 5 · 128 avaliações</p>
+    <ul class="avaliacoes__lista">
+      <li class="avaliacao">
+        <p class="avaliacao__cabecalho"><strong>Rafael M.</strong> <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span></p>
+        <p class="avaliacao__meta">Tamanho M · 12/11/2026</p>
+        <p>Tecido muito leve e fresco, perfeito para o verão. O caimento ficou ótimo.</p>
+      </li>
+      <li class="avaliacao">
+        <p class="avaliacao__cabecalho"><strong>Carlos S.</strong> <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span></p>
+        <p class="avaliacao__meta">Tamanho G · 03/11/2026</p>
+        <p>Acabamento impecável, os botões são lindos. Chegou antes do prazo.</p>
+      </li>
+      <li class="avaliacao">
+        <p class="avaliacao__cabecalho"><strong>João P.</strong> <span class="estrelas" aria-label="4 de 5 estrelas">★★★★☆</span></p>
+        <p class="avaliacao__meta">Tamanho P · 28/10/2026</p>
+        <p>Gostei bastante, mas amassa fácil (normal do linho). Recomendo pegar um tamanho acima.</p>
+      </li>
+      <li class="avaliacao">
+        <p class="avaliacao__cabecalho"><strong>Eduardo L.</strong> <span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span></p>
+        <p class="avaliacao__meta">Tamanho GG · 15/10/2026</p>
+        <p>Comprei a azul-marinho e já quero a verde-oliva. Ótima qualidade pelo preço.</p>
+      </li>
+      <li class="avaliacao">
+        <p class="avaliacao__cabecalho"><strong>Marcos T.</strong> <span class="estrelas" aria-label="4 de 5 estrelas">★★★★☆</span></p>
+        <p class="avaliacao__meta">Tamanho M · 02/10/2026</p>
+        <p>Bonita e confortável. A cor off-white é um pouco mais amarelada que na foto.</p>
+      </li>
+    </ul>
+  </dialog>
 
   <section class="secao newsletter" aria-labelledby="titulo-news">
     <div class="container">
