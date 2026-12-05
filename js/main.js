@@ -312,6 +312,16 @@ $(function () {
     if (evento.key === "Escape") { fecharLightbox(); }
   });
 
+  /* ---------- Pop-up de avaliações (página de produto) ---------- */
+  var modalAvaliacoes = document.getElementById("modal-avaliacoes");
+  if (modalAvaliacoes) {
+    $("#abrir-avaliacoes").on("click", function () { modalAvaliacoes.showModal(); });
+    $(modalAvaliacoes).on("click", function (evento) {
+      // fecha no X ou clicando fora da caixa (no fundo escuro)
+      if (evento.target === this || $(evento.target).is(".avaliacoes__fechar")) { modalAvaliacoes.close(); }
+    });
+  }
+
   /* ---------- Validação do formulário (blur, focus, change, submit) ---------- */
   var regras = {
     nome: function (v) { return v.trim().length >= 3 || "Informe seu nome completo."; },

@@ -337,6 +337,32 @@ h3 { font-size: 1.15rem; }
   background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer;
 }
 
+/* pop-up de avaliações (página de produto) */
+.botao-avaliacoes { width: 100%; margin: 1rem 0; }
+.botao-avaliacoes .estrelas { color: #e0a800; }
+.avaliacoes {
+  position: fixed; inset: 0; margin: auto;
+  width: min(36rem, 92vw); height: fit-content; max-height: 85vh; padding: 0;
+  border: 0; border-radius: var(--raio); box-shadow: var(--sombra-forte);
+  background: var(--cor-superficie); color: var(--cor-texto);
+}
+.avaliacoes[open] { display: flex; flex-direction: column; animation: aparecer 0.3s ease; }
+.avaliacoes::backdrop { background: rgba(0, 0, 0, 0.6); }
+.avaliacoes__topo {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--cor-borda);
+}
+.avaliacoes__topo h2 { margin: 0; font-size: 1.3rem; }
+.avaliacoes__fechar { background: none; border: 0; font-size: 1.8rem; line-height: 1; cursor: pointer; color: inherit; }
+.avaliacoes__resumo { margin: 0; padding: 0.75rem 1.25rem; }
+.avaliacoes__resumo strong { font-size: 1.5rem; }
+.avaliacoes .estrelas { color: #e0a800; }
+.avaliacoes__lista { list-style: none; margin: 0; padding: 0 1.25rem 1.25rem; overflow-y: auto; }
+.avaliacao { padding: 1rem 0; border-top: 1px solid var(--cor-borda); }
+.avaliacao p { margin: 0.25rem 0; }
+.avaliacao__cabecalho { display: flex; justify-content: space-between; }
+.avaliacao__meta { font-size: 0.85rem; opacity: 0.7; }
+
 /* vídeo e áudio */
 .midia { display: grid; gap: 1.5rem; }
 .midia video, .midia audio { width: 100%; border-radius: var(--raio); }
