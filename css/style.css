@@ -309,6 +309,11 @@ h3 { font-size: 1.15rem; }
 .produto__info .botao { margin-top: auto; text-align: center; }
 
 .produto.oculto { display: none; }
+/* produto extra: escondido, só aparece quando a vitrine tem 3 colunas */
+.produto--extra { display: none; }
+@media (min-width: 52em) and (max-width: 71.99em) {
+  .produto--extra:not(.oculto) { display: flex; }
+}
 
 /* 8. Galeria (lookbook) -------------------------------------------------- */
 .galeria {
