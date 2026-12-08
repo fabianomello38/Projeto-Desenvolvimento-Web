@@ -531,6 +531,25 @@ h3 { font-size: 1.15rem; }
 .info-loja p, .info-loja ul, .info-loja address { margin: 0 0 .55rem; font-style: normal; }
 .info-loja ul { padding-left: 1.1rem; }
 .info-loja__nota { font-size: .76rem; opacity: .75; }
+
+/* política de privacidade */
+.politica { display: grid; gap: 2rem; }
+.politica__sumario { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.25rem; align-self: start; }
+.politica__sumario h2 { font-size: 1.1rem; margin-bottom: .6rem; }
+.politica__sumario ol { padding-left: 1.2rem; display: grid; gap: .35rem; }
+.politica__sumario a { color: var(--cor-secundaria); }
+.politica__sumario a:hover, .politica__sumario a:focus-visible { color: var(--cor-destaque); }
+.politica__texto { max-width: 46rem; line-height: 1.7; }
+.politica__texto h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; scroll-margin-top: 6rem; }
+.politica__texto h2:first-of-type { margin-top: 1rem; }
+.politica__texto p, .politica__texto ul { margin-bottom: .9rem; }
+.politica__texto ul { padding-left: 1.2rem; }
+.politica__texto li { margin-bottom: .35rem; }
+.politica__atualizacao { font-size: .9rem; opacity: .75; }
+.politica__nota { margin-top: 2rem; padding: 1rem; border-left: 4px solid var(--cor-destaque); background: var(--cor-superficie); font-size: .9rem; }
+.politica__texto .passos { list-style: none; padding-left: 0; counter-reset: passo; }
+.politica__texto .passos li { counter-increment: passo; position: relative; padding: .9rem 1rem .9rem 3.4rem; margin-bottom: .6rem; background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); }
+.politica__texto .passos li::before { content: counter(passo); position: absolute; left: 1rem; top: .85rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--cor-destaque); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
 .info-loja > :last-child { margin-bottom: 0; }
 
 /* sobre: equipe */
@@ -632,6 +651,8 @@ h3 { font-size: 1.15rem; }
 /* 72em: tela larga -> vitrine em 4 colunas */
 @media (min-width: 72em) {
   .contato-grid { grid-template-columns: 3fr 2fr; }
+  .politica { grid-template-columns: 16rem 1fr; gap: 3rem; }
+  .politica__sumario { position: sticky; top: 6rem; }
   .contato-grid > aside { display: flex; flex-direction: column; }
   .contato-grid > aside .info-loja { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .contato-grid .mapa iframe { aspect-ratio: 16 / 9; }
