@@ -227,7 +227,7 @@ h3 { font-size: 1.15rem; }
 /* faixa de benefícios */
 .beneficios {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
   text-align: center;
 }
@@ -626,6 +626,7 @@ h3 { font-size: 1.15rem; }
   .checkout-grid { grid-template-columns: 1fr 1.25fr; }
   .midia { grid-template-columns: 1fr 1fr; align-items: center; }
   .rodape__colunas { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .beneficios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* 72em: tela larga -> vitrine em 4 colunas */
