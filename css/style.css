@@ -93,7 +93,7 @@ h3 { font-size: 1.15rem; }
   /* múltiplos backgrounds: gradiente sobre imagem */
   background:
     linear-gradient(135deg, rgba(43, 58, 85, 0.88), rgba(181, 72, 93, 0.75)),
-    url("../img/banner-1.svg") center / cover no-repeat;
+    url("../img/bannerMasc.jfif") center / cover no-repeat;
 }
 .cabecalho-pagina p { max-width: 40rem; margin: 0.5rem auto 0; }
 
@@ -332,7 +332,7 @@ h3 { font-size: 1.15rem; }
 .galeria img.foco-topo,
 .categoria img.foco-topo { object-position: center 8%; }
 .galeria a:hover img { transform: scale(1.1) rotate(1deg); filter: saturate(1.3); }
-
+.galeria li { list-style: none; }
 /* lightbox simples (funcionalidade JS própria) */
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
