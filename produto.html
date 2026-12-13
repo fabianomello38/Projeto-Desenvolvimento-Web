@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Camisa de linho masculina: detalhes, tamanhos e preço.">
-  <title>Camisa de linho manga longa | The Closet</title>
+  <title>Camisa de linho manga curta | The Closet</title>
 
   <!-- Otimização: preconnect aos domínios externos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,13 +69,13 @@
           <!-- Galeria: miniaturas + imagem principal -->
           <div class="detalhe-produto__galeria">
             <ul class="detalhe-produto__miniaturas" aria-label="Fotos do produto">
-              <li><button type="button" class="miniatura ativa" data-imagem="img/masc-1.svg" aria-label="Ver foto 1"><img src="img/masc-1.svg" alt=""></button></li>
-              <li><button type="button" class="miniatura" data-imagem="img/masc-4.svg" aria-label="Ver foto 2"><img src="img/masc-4.svg" alt=""></button></li>
-              <li><button type="button" class="miniatura" data-imagem="img/masc-3.svg" aria-label="Ver foto 3"><img src="img/masc-3.svg" alt=""></button></li>
-              <li><button type="button" class="miniatura" data-imagem="img/look-1.svg" aria-label="Ver foto 4"><img src="img/look-1.svg" alt=""></button></li>
+              <li><button type="button" class="miniatura ativa" data-modelo="camisaLinha%" aria-label="Ver foto 1: frente"><img src="img/camisaLinhaBrancaXS.jpg" srcset="img/camisaLinhaBrancaXS.jpg 70w, img/camisaLinhaBrancaOR.jpg 453w" sizes="72px" alt=""></button></li>
+              <li><button type="button" class="miniatura" data-modelo="camisaLinha%Leite" aria-label="Ver foto 2: vestida"><img src="img/camisaLinhaBrancaLeiteXS.jpg" srcset="img/camisaLinhaBrancaLeiteXS.jpg 70w, img/camisaLinhaBrancaLeiteOR.jpg 455w" sizes="72px" alt=""></button></li>
+              <li><button type="button" class="miniatura" data-modelo="detalhesProduto%" aria-label="Ver foto 3: detalhes"><img src="img/detalhesProdutoBrancaXS.jpg" srcset="img/detalhesProdutoBrancaXS.jpg 70w, img/detalhesProdutoBrancaOR.jpg 520w" sizes="72px" alt=""></button></li>
+              <li><button type="button" class="miniatura" data-modelo="guiaProduto" aria-label="Ver foto 4: guia de medidas"><img src="img/guiaProdutoXS.jpg" srcset="img/guiaProdutoXS.jpg 70w, img/guiaProdutoOR.jpg 455w" sizes="72px" alt=""></button></li>
             </ul>
             <figure class="detalhe-produto__imagem">
-              <img id="imagem-principal" src="img/masc-1.svg" alt="Camisa de linho off-white" decoding="async">
+              <img id="imagem-principal" src="img/camisaLinhaBrancaOR.jpg" srcset="img/camisaLinhaBrancaOR.jpg 453w, img/camisaLinhaBrancaXG.jpg 755w" sizes="(min-width: 56.25em) 40vw, 100vw" width="453" height="606" alt="Camisa de linho branca" decoding="async">
               <span class="selo">-17%</span>
             </figure>
           </div>
@@ -83,7 +83,7 @@
           <!-- Informações e compra -->
           <div class="detalhe-produto__info">
             <p class="detalhe-produto__marca">The Closet Essentials</p>
-            <h1 id="titulo-produto">Camisa de linho manga longa</h1>
+            <h1 id="titulo-produto">Camisa de linho manga curta</h1>
             <p class="detalhe-produto__ref">Cód. 552318407 · <span class="estrelas" aria-hidden="true">
               <ion-icon name="star"></ion-icon>
               <ion-icon name="star"></ion-icon>
@@ -100,10 +100,10 @@
 
             <form class="detalhe-produto__opcoes" action="#" onsubmit="return false;">
               <fieldset class="opcoes-cor">
-                <legend>Cor: <strong id="cor-selecionada">Off-white</strong></legend>
-                <label class="cor" style="--amostra:#f1ece2"><input type="radio" name="cor" value="Off-white" checked><span class="sr-only">Off-white</span></label>
-                <label class="cor" style="--amostra:#2b3a55"><input type="radio" name="cor" value="Azul-marinho"><span class="sr-only">Azul-marinho</span></label>
-                <label class="cor" style="--amostra:#8a9a7b"><input type="radio" name="cor" value="Verde-oliva"><span class="sr-only">Verde-oliva</span></label>
+                <legend>Cor: <strong id="cor-selecionada">Branca</strong></legend>
+                <label class="cor" style="--amostra:#f4f4f2"><input type="radio" name="cor" value="Branca" data-arquivo="Branca" checked><span class="sr-only">Branca</span></label>
+                <label class="cor" style="--amostra:#6f8fca"><input type="radio" name="cor" value="Azul" data-arquivo="Azul"><span class="sr-only">Azul</span></label>
+                <label class="cor" style="--amostra:#a9c3a0"><input type="radio" name="cor" value="Verde-sálvia" data-arquivo="Verde"><span class="sr-only">Verde-sálvia</span></label>
               </fieldset>
 
               <fieldset class="opcoes-tamanho">
@@ -116,7 +116,7 @@
               </fieldset>
               <p class="aviso-tamanho" role="alert" hidden>Selecione um tamanho para continuar.</p>
 
-              <button class="botao botao--grande" id="botao-sacola" type="button" data-preco="189.90" data-imagem="img/masc-1.svg">Adicionar à sacola</button>
+              <button class="botao botao--grande" id="botao-sacola" type="button" data-preco="189.90" data-imagem="img/camisaLinhaBrancaOR.jpg">Adicionar à sacola</button>
             </form>
 
             <div class="frete">
@@ -283,7 +283,7 @@
           <ion-icon name="star"></ion-icon>
         </span></p>
         <p class="avaliacao__meta">Tamanho GG · 15/10/2026</p>
-        <p>Comprei a azul-marinho e já quero a verde-oliva. Ótima qualidade pelo preço.</p>
+        <p>Comprei a azul e já quero a verde-sálvia. Ótima qualidade pelo preço.</p>
       </li>
       <li class="avaliacao">
         <p class="avaliacao__cabecalho"><strong>Marcos T.</strong> <span class="estrelas" aria-label="4 de 5 estrelas">
@@ -294,7 +294,7 @@
           <ion-icon name="star"></ion-icon>
         </span></p>
         <p class="avaliacao__meta">Tamanho M · 02/10/2026</p>
-        <p>Bonita e confortável. A cor off-white é um pouco mais amarelada que na foto.</p>
+        <p>Bonita e confortável. A branca é bem fresquinha, ótima para o verão.</p>
       </li>
     </ul>
   </dialog>

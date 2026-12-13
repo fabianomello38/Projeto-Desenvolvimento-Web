@@ -469,14 +469,43 @@ $(function () {
 
 
   /* ---------- Página de produto: galeria, cor, tamanho, sacola e frete ---------- */
+  // Fotos da camisa por cor: cada miniatura guarda um "modelo" de nome de arquivo,
+  // em que % é trocado pela cor escolhida (Branca, Azul ou Verde).
+  // Tamanhos de cada foto: XS (miniatura), OR (normal) e XG (telas grandes).
+  var corAtual = $("input[name='cor']:checked").data("arquivo") || "Branca";
+  function caminhoFoto(modelo, tamanho) {
+    return "img/" + modelo.replace("%", corAtual) + tamanho + ".jpg";
+  }
+  function mostrarFoto($miniatura) {
+    var modelo = $miniatura.data("modelo");
+    if (!modelo) { return; }
+    $("#imagem-principal").attr({
+      src: caminhoFoto(modelo, "OR"),
+      srcset: caminhoFoto(modelo, "OR") + " 453w, " + caminhoFoto(modelo, "XG") + " 755w"
+    });
+  }
+
   $(".miniatura").on("click", function () {
     $(".miniatura").removeClass("ativa");
     $(this).addClass("ativa");
-    $("#imagem-principal").attr("src", $(this).data("imagem"));
+    mostrarFoto($(this));
   });
 
   $("input[name='cor']").on("change", function () {
     $("#cor-selecionada").text(this.value);
+    corAtual = $(this).data("arquivo");
+    // troca as miniaturas e a foto principal para a cor escolhida
+    $(".miniatura").each(function () {
+      var modelo = $(this).data("modelo");
+      $(this).find("img").attr({
+        src: caminhoFoto(modelo, "XS"),
+        srcset: caminhoFoto(modelo, "XS") + " 70w, " + caminhoFoto(modelo, "OR") + " 453w"
+      });
+    });
+    mostrarFoto($(".miniatura.ativa"));
+    $("#imagem-principal").attr("alt", "Camisa de linho " + this.value.toLowerCase());
+    // a sacola guarda a foto da cor escolhida
+    $("#botao-sacola").data("imagem", caminhoFoto("camisaLinha%", "OR")).text("Adicionar à sacola");
   });
 
   $("input[name='tamanho']").on("change", function () {

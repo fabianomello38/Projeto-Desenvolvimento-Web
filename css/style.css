@@ -614,9 +614,9 @@ h3 { font-size: 1.15rem; }
 
 /* 36em: dois cards de produto cabem lado a lado sem cortar preço/botão */
 @media (min-width: 36em) {
+  .galeria { grid-template-columns: repeat(4, 1fr); }
   .vitrine { grid-template-columns: repeat(2, 1fr); }
   .categoria { flex: 1 1 calc(50% - 0.5rem); }
-  .galeria { grid-template-columns: repeat(3, 1fr); }
   .newsletter form { flex-direction: row; }
   .newsletter input { flex: 1; }
   .rodape__colunas { grid-template-columns: repeat(2, 1fr); }
@@ -674,10 +674,10 @@ h3 { font-size: 1.15rem; }
 .detalhe-produto__miniaturas { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5rem; overflow-x: auto; }
 @media (min-width: 900px) { .detalhe-produto__miniaturas { flex-direction: column; width: 5rem; flex-shrink: 0; } }
 .miniatura { display: block; width: 4.5rem; padding: 0; border: 2px solid transparent; border-radius: var(--raio); background: none; cursor: pointer; overflow: hidden; opacity: 0.65; transition: opacity var(--transicao), border-color var(--transicao); }
-.miniatura img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.miniatura img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .miniatura:hover, .miniatura.ativa { opacity: 1; border-color: var(--cor-texto); }
 .detalhe-produto__imagem { position: relative; margin: 0; flex: 1; }
-.detalhe-produto__imagem img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); }
+.detalhe-produto__imagem img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--raio); }
 
 .detalhe-produto__info { display: flex; flex-direction: column; gap: 1rem; }
 .detalhe-produto__info h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
